@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>BME 4-1 Timetable Builder</title>
+<title>BME 4-2 Timetable Builder</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -21,8 +21,7 @@
   body{
     margin:0;
     background: var(--paper);
-    background-image:
-      radial-gradient(circle at 1px 1px, rgba(28,36,82,0.05) 1px, transparent 0);
+    background-image: radial-gradient(circle at 1px 1px, rgba(28,36,82,0.05) 1px, transparent 0);
     background-size: 22px 22px;
     font-family: 'Inter', sans-serif;
     color: var(--ink);
@@ -30,12 +29,10 @@
   }
   .wrap{ max-width: 1180px; margin: 0 auto; }
 
-  /* ---- Header ---- */
   header{
     display:flex; align-items:flex-end; justify-content:space-between;
     gap: 20px; flex-wrap:wrap;
-    margin-bottom: 26px;
-    padding-bottom: 18px;
+    margin-bottom: 26px; padding-bottom: 18px;
     border-bottom: 2px solid var(--ink);
   }
   .eyebrow{
@@ -43,10 +40,7 @@
     font-size: 11px; letter-spacing: 0.14em; text-transform:uppercase;
     color: var(--ink-soft); margin: 0 0 6px;
   }
-  h1{
-    font-family:'Fraunces', serif; font-weight:700; font-optical-sizing:auto;
-    font-size: 40px; line-height:1; margin:0; color:var(--ink);
-  }
+  h1{ font-family:'Fraunces', serif; font-weight:700; font-size: 40px; line-height:1; margin:0; color:var(--ink); }
   h1 span{ color:#1F7A6E; }
   .sub{ font-size:14px; color:var(--ink-soft); margin-top:8px; max-width:480px; }
   .term-badge{
@@ -56,14 +50,9 @@
   }
   .term-badge b{ font-family:'Fraunces',serif; font-size:18px; display:block; font-weight:600;}
 
-  /* ---- Controls ---- */
   .panel{
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 20px 22px;
-    box-shadow: var(--shadow);
-    margin-bottom: 26px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 26px;
   }
   .panel h2{
     font-size:11px; text-transform:uppercase; letter-spacing:0.1em;
@@ -71,31 +60,31 @@
   }
   .row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
   .row + .row{ margin-top:16px; padding-top:16px; border-top: 1px dashed var(--line); }
+  .row.tight{ margin-top:6px; padding-top:0; border-top:none; }
   .chip{
     display:inline-flex; align-items:center; gap:8px;
-    border: 1.5px solid var(--line);
-    background:#fff;
-    padding: 7px 14px 7px 10px;
-    border-radius: 999px;
-    cursor:pointer;
-    font-size:13.5px; font-weight:600;
-    user-select:none;
-    transition: all .15s ease;
-    position:relative;
+    border: 1.5px solid var(--line); background:#fff;
+    padding: 7px 14px 7px 10px; border-radius: 999px; cursor:pointer;
+    font-size:13.5px; font-weight:600; user-select:none;
+    transition: all .15s ease; position:relative;
   }
   .chip input{ position:absolute; opacity:0; pointer-events:none; }
   .chip .dot{
     width:10px; height:10px; border-radius:50%;
     background: var(--dot, #ccc);
     box-shadow: inset 0 0 0 2px rgba(255,255,255,0.6);
-    opacity:0.35;
-    transition: opacity .15s ease, transform .15s ease;
+    opacity:0.35; transition: opacity .15s ease, transform .15s ease;
   }
   .chip.on{ border-color: var(--dot, var(--ink)); background: color-mix(in srgb, var(--dot, #ccc) 10%, white); }
   .chip.on .dot{ opacity:1; transform: scale(1.15); }
   .chip .code{ color: var(--ink); }
   .chip .name{ color: var(--ink-soft); font-weight:500; }
   .chip.disabled{ opacity:0.4; cursor:not-allowed; }
+  .chip.locked{ cursor:default; }
+  .chip .tag{
+    font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:500;
+    background:var(--ink); color:#fff; border-radius:999px; padding:2px 7px;
+  }
 
   .toggle-group{ display:inline-flex; border-radius:999px; border:1.5px solid var(--ink); overflow:hidden; }
   .toggle-group button{
@@ -107,19 +96,17 @@
   .toggle-group button + button{ border-left: 1.5px solid var(--ink); }
 
   .label-inline{ font-size:12.5px; color:var(--ink-soft); font-weight:600; margin-right:4px;}
+  .counter{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-soft); }
+  .counter.ok{ color:#1F7A6E; }
+  .counter.warn{ color:#c0392b; }
 
-  /* ---- Legend ---- */
   .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top: 4px;}
   .legend .item{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-soft); }
   .legend .sw{ width:10px; height:10px; border-radius:3px; }
 
-  /* ---- Timetable card ---- */
   .board{
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); overflow: hidden;
   }
   .board-head{
     padding: 18px 24px 14px;
@@ -136,105 +123,41 @@
   .axis .rowlabel{ width:78px; flex:0 0 auto; }
   .axis .timeline{ position:relative; flex:1; height:22px; }
   .axis .tick{
-    position:absolute;
-    top:0;
-    transform:translateX(-50%);
-    width:calc(50 / 540 * 100%);
-    text-align:center;
-    font-family:'JetBrains Mono',monospace;
-    font-size:10.5px;
-    font-weight:600;
-    color:var(--ink-soft);
+    position:absolute; top:0; transform:translateX(-50%);
+    width:calc(100% / 9); text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:600; color:var(--ink-soft);
   }
-  .axis .tick::after{
-    content:''; position:absolute; left:50%; top:16px; width:1px; height:6px; background:var(--line);
-  }
+  .axis .tick::after{ content:''; position:absolute; left:50%; top:16px; width:1px; height:6px; background:var(--line); }
 
   .day-row{ display:flex; align-items:stretch; min-height:64px; }
   .day-row + .day-row{ border-top: 1px solid var(--line); }
   .rowlabel{
-    width:78px; flex:0 0 auto;
-    display:flex; align-items:center;
+    width:78px; flex:0 0 auto; display:flex; align-items:center;
     font-family:'Fraunces',serif; font-weight:600; font-size:17px; color:var(--ink);
   }
   .timeline{ position:relative; flex:1; padding: 8px 0; }
-  .timeline .bg-grid{ position:absolute; inset:0; }
   .timeline .gridline{ position:absolute; top:0; bottom:0; width:1px; background: var(--line); opacity:0.6;}
 
   .block{
-    position:absolute;
-    top:8px;
-    bottom:8px;
-
-    border-radius:12px;
-
-    padding:8px 10px;
-
-    font-size:12px;
-    line-height:1.25;
-
-    color:#111;
-
-    overflow:hidden;
-
-    border:1px solid rgba(0,0,0,.08);
-    border-left:5px solid rgba(0,0,0,.22);
-
-    box-shadow:none;
-
+    position:absolute; top:8px; bottom:8px;
+    border-radius:12px; padding:8px 10px;
+    font-size:12px; line-height:1.25; color:#111; overflow:hidden;
+    border:1px solid rgba(0,0,0,.08); border-left:5px solid rgba(0,0,0,.22);
     transition:.15s;
   }
   .block:hover{ transform: translateY(-2px); z-index:5; }
-    .block .code{
-        display:block;
-        font-size:15px;
-        font-weight:700;
-        line-height:1.1;
-        letter-spacing:.2px;
-    }
-
-
-.block .note{
-    display:block;
-    margin-top:4px;
-    font-size:12px;
-    font-weight:500;
-    font-style:italic;
-    color:#333;
-}
-.block.ct .note{
-    display:block;
-    margin-top:2px;
-    font-size:9px;
-    font-weight:600;
-    font-style:italic;
-    line-height:1.05;
-    white-space:nowrap;
-    letter-spacing:-0.2px;
-}
-  .block.sub{
-    top:auto; bottom: -12px; height: 20px; opacity: 0.95;
-    background: rgba(0,0,0,0.28) !important; backdrop-filter: blur(1px);
-    font-size:11px; font-weight: 600; display:flex; align-items:center; padding: 0 8px; border-left:none;
-  }
-
-  .breakbar{
-    position:absolute; top:2px; bottom:2px;
-    background: repeating-linear-gradient(135deg, var(--break-bg), var(--break-bg) 4px, #fdeec2 4px, #fdeec2 8px);
-    border-left: 1px dashed #d99a1b; border-right: 1px dashed #d99a1b;
-  }
-  .breakbar span{
-    position:absolute; top:50%; left:50%; transform: translate(-50%,-50%) rotate(90deg);
-    white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:8.5px;
-    color:#8a5c0a; font-weight:700; letter-spacing:0.04em;
+  .block .code{ display:block; font-size:15px; font-weight:700; line-height:1.1; letter-spacing:.2px; }
+  .block .note{ display:block; margin-top:4px; font-size:12px; font-weight:500; font-style:italic; color:#333; }
+  .block.ct .note{
+    margin-top:2px; font-size:9px; font-weight:600; line-height:1.05;
+    white-space:nowrap; letter-spacing:-0.2px;
   }
 
   .empty-note{
     font-size: 11px; color: #b9b4a2; font-style: italic;
-    position:absolute; left:0; top:50%; transform:translateY(-50%);
+    position:absolute; top:50%; transform:translateY(-50%);
   }
 
-  /* ---- Footer / actions ---- */
   .actions{
     display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
     margin-top: 22px;
@@ -243,12 +166,10 @@
     font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500;
     padding: 11px 20px; border-radius: 10px; cursor:pointer;
     border: 1.5px solid var(--ink); background:#fff; color:var(--ink);
-    transition: all .15s ease;
-    display:inline-flex; align-items:center; gap:8px;
+    transition: all .15s ease; display:inline-flex; align-items:center; gap:8px;
   }
   .btn.primary{ background:var(--ink); color:#fff; }
   .btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow); }
-  .hint{ font-size:12px; color:var(--ink-soft); }
 
   footer{ text-align:center; margin-top: 34px; font-size:11.5px; color:#a49f8f; font-family:'JetBrains Mono',monospace;}
 
@@ -271,35 +192,33 @@
   <header>
     <div>
       <p class="eyebrow">Personal Routine Builder</p>
-      <h1>BME <span>4-1</span> Timetable</h1>
-      <p class="sub">Pick your courses and lab group to render your own routine from the official department schedule.</p>
+      <h1>BME <span>4-2</span> Timetable</h1>
+      <p class="sub">BME 405 and BME 447 are compulsory. Pick any three electives to render your own routine from the official schedule.</p>
     </div>
     <div class="term-badge">
-      <b>L-4 / T-1</b>
-      Biomedical Engineering<br>Dept. Routine · 2026
+      <b>L-4 / T-2</b>
+      Biomedical Engineering<br>Dept. Routine · July 2026
     </div>
   </header>
 
   <div class="panel">
     <div class="row">
-      <h2 style="width:100%;margin-bottom:2px;">My Courses</h2>
+      <h2 style="width:100%;margin-bottom:2px;">Compulsory</h2>
     </div>
-    <div class="row" id="courseRow"></div>
+    <div class="row tight" id="mandatoryRow"></div>
 
     <div class="row">
-      <span class="label-inline">BME 404 Lab Group</span>
-      <div class="toggle-group" id="groupToggle">
-        <button data-g="A1" class="active">Group A1 (Sat)</button>
-        <button data-g="A2">Group A2 (Sun)</button>
-      </div>
-      <span class="hint">Sessional lab runs 2:30 – 5:00 PM on your assigned day.</span>
+      <h2 style="margin-bottom:0;">Electives</h2>
+      <span class="counter" id="electiveCounter"></span>
     </div>
+    <div class="row tight" id="courseRow"></div>
+
   </div>
 
   <div class="board" id="board">
     <div class="board-head">
-      <h3>Your Weekly Routine (Week 14)</h3>
-      <span class="meta">8.00–5.00 PM · SAT–WED</span>
+      <h3>Your Weekly Routine</h3>
+      <span class="meta">8.00 AM – 5.00 PM · SAT–WED</span>
     </div>
     <div class="scroller">
       <div class="grid" id="grid"></div>
@@ -310,217 +229,158 @@
     <div class="legend" id="legend"></div>
     <div style="display:flex; gap:10px;">
       <button class="btn" id="btnPdf">🖶 Print as PDF</button>
-      <button class="btn primary" id="btnJpg">⬇ Download as PNG</button>
+      <button class="btn primary" id="btnPng">⬇ Download as PNG</button>
     </div>
   </div>
 
-  <footer>Generated for personal scheduling use · Check official WhatsApp notices for room & time changes.</footer>
+  <footer>Generated for personal scheduling use · Check official notices for room &amp; time changes.</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-const DAY_START = 8*60, DAY_END = 17*60, SPAN = DAY_END-DAY_START;
+const DAY_START = 8*60, DAY_END = 17*60, SPAN = DAY_END - DAY_START;
 const CT_COLOR = '#C5CBD3';
+const ELECTIVE_COUNT = 3;
+
+// mandatory: always shown, cannot be unticked. Everything else is an elective (pick exactly 3).
 const courses = {
-  BME441:{
-    code:'BME 441',
-    name:'Neural Engineering',
-    color:'#4A90E2',   // Bright Blue
-    checked:false
-  },
+  BME405:{ code:'BME 405', name:'Healthcare System Management', color:'#8BC34A', checked:true,  mandatory:true },
+  BME447:{ code:'BME 447', name:'Clinical Engineering',         color:'#4A90E2', checked:true,  mandatory:true },
+  BME400:{ code:'BME 400', name:'Project / Thesis',             color:'#D4A017', checked:true,  mandatory:true },
 
-  BME449:{
-    code:'BME 449',
-    name:'Machine Learning for BME',
-    color:'#2BB3A3',   // Teal
-    checked:true
-  },
-
-  BME409:{
-    code:'BME 409',
-    name:'Tissue Engineering & Regenerative Medicine',
-    color:'#F2994A',   // Orange
-    checked:false
-  },
-
-  CSE495:{
-    code:'CSE 495',
-    name:'Bioinformatics',
-    color:'#9B6DDB',   // Purple
-    checked:true
-  },
-
-  BME403:{
-    code:'BME 403',
-    name:'BME 403',
-    color:'#F26B4A',   // Coral Red
-    checked:true,
-    mandatory:true
-  },
-
-  BME400:{
-    code:'BME 400',
-    name:'Project / Thesis Lab',
-    color:'#D4A017',   // Gold
-    checked:true,
-    mandatory:true
-  },
-
-  BME404:{
-    code:'BME 404',
-    name:'Sessional Lab',
-    color:'#56A6D8',   // Sky Blue
-    checked:true,
-    hasGroup:true,
-    mandatory:true
-  },
-
-  HUM415:{
-    code:'HUM 415',
-    name:'Professional Ethics',
-    color:'#8BC34A',   // Lime Green
-    checked:true,
-    mandatory:true
-  },
-
-  HUM441:{
-    code:'HUM 441',
-    name:'Engineering Economics',
-    color:'#E78A98',   // Pink
-    checked:true,
-    mandatory:true
-  }
+  BME425:{ code:'BME 425', name:'Drug Delivery',                               color:'#2BB3A3', checked:true  },
+  BME437:{ code:'BME 437', name:'Engineering Optics for Medical Application',  color:'#9B6DDB', checked:true  },
+  BME443:{ code:'BME 443', name:'Magnetic Resonance Imaging',                  color:'#F26B4A', checked:true  },
+  BME471:{ code:'BME 471', name:'Pharmaceutical Engineering',                  color:'#F2994A', checked:false }
 };
-// times in minutes from midnight (540- 9AM, 600-10AM, 660-11AM, 720-12AM, 780- 1AM.)
+
+// Times are minutes from midnight: 480=8:00, 540=9:00, 600=10:00, 660=11:00, 720=12:00,
+// 780=1:00 PM, 870=2:30 PM, 930=3:30 PM, 990=4:30 PM, 1020=5:00 PM.
+// CT slot is 8:00–8:50 on Sat & Wed. Put the course that has a CT that week here, e.g.
+//   Sat: [ {c:'BME471', s:480, e:530} ],
 const weeklyCTs = {
-    Sat:[
-        {
-            c: 'BME449',
-            s: 490,
-            e: 530
-        }
-    ],
-    Wed: [
-        {
-            c: 'BME403',
-            s: 720,
-            e: 770
-        }
-    ]
+  // Sat: [ {c:'BME471', s:480, e:530} ],
+  // Wed: [ {c:'BME425', s:480, e:530} ],
 };
+
 const schedule = {
-  Sat: [
-    {c:'BME449', s:540, e:590}, {c:'CSE495', s:600, e:650}, {c:'HUM415', s:660, e:770}
-  ],
-  Sun: [
-    {c:'CSE495', s:600, e:650},    {c:'BME403', s:660, e:710}, {c:'BME441',s:720,e:770},{c:'BME404', s:840, e:1020, note:'Project Demonstration (A2)'}
-  ],
-  Mon: [
-     {c:'BME403', s:540, e:590},   {c:'CSE495', s:600, e:650}, {c:'BME441', s:660, e:710}, {c:'BME449', s:720, e:770}, {c:'BME404', s:840, e:1020, note:'Project Demonstration (A1)'}
-  ],
-  Tue: [
-      {c:'BME449', s:540, e:590}, {c:'BME400', s:600, e:1020, note:'PRE_DEFENSE'},
-  ],
-  Wed: [
-    {c:'BME403', s:540, e:590},    {c:'BME441', s:600, e:650},   {c:'HUM441', s:660, e:710}
-    ]
+  Sat: [ {c:'BME471',s:540,e:590}, {c:'BME437',s:600,e:650}, {c:'BME443',s:660,e:710}, {c:'BME405',s:720,e:770} ],
+  Sun: [ {c:'BME405',s:600,e:650}, {c:'BME425',s:660,e:710}, {c:'BME443',s:720,e:770} ],
+  Mon: [ {c:'BME443',s:540,e:590}, {c:'BME405',s:660,e:710}, {c:'BME447',s:720,e:770},
+         {c:'BME437',s:870,e:920}, {c:'BME471',s:930,e:980} ],
+  Tue: [ {c:'BME447',s:540,e:590}, {c:'BME425',s:600,e:650},
+         {c:'BME400',s:660,e:810,note:'Thesis'}, {c:'BME400',s:870,e:1020,note:'Thesis'} ],
+  Wed: [ {c:'BME437',s:540,e:590}, {c:'BME425',s:600,e:650}, {c:'BME447',s:660,e:710}, {c:'BME471',s:720,e:770} ]
+};
+
+// The 9 periods of the official routine. Each one gets an equal-width column, like the printed routine.
+const SLOTS = [
+  {s:480, e:530, text:'8.00–8.50'},
+  {s:540, e:590, text:'9.00–9.50'},
+  {s:600, e:650, text:'10.00–10.50'},
+  {s:660, e:710, text:'11.00–11.50'},
+  {s:720, e:770, text:'12.00–12.50'},
+  {s:780, e:810, text:'1.00–1.30'},
+  {s:870, e:920, text:'2.30–3.20'},
+  {s:930, e:980, text:'3.30–4.20'},
+  {s:990, e:1020, text:'4.30–5.00'}
+];
+
+// Convert a clock time (minutes) to a % position on the slot-column grid.
+function pct(t){
+  const n = SLOTS.length;
+  for(let i=0; i<n; i++){
+    const sl = SLOTS[i];
+    if(t >= sl.s && t <= sl.e) return ((i + (t-sl.s)/(sl.e-sl.s)) / n * 100).toFixed(3)+'%';
+    if(t < sl.s) return (i / n * 100).toFixed(3)+'%';   // in a gap: snap to next column start
+  }
+  return '100%';
 }
 
-let state = { group:'A1' };
+function electivesChosen(){
+  return Object.values(courses).filter(c => !c.mandatory && c.checked).length;
+}
 
-function pct(v){ return ((v-DAY_START)/SPAN*100).toFixed(3)+'%'; }
-
-function buildCourseChips(){
-  const row = document.getElementById('courseRow');
-  row.innerHTML = '';
-  Object.entries(courses).forEach(([key,c])=>{
-    if(c.mandatory) return;
-    const chip = document.createElement('label');
-    chip.className = 'chip' + (c.checked?' on':'');
-    chip.style.setProperty('--dot', c.color);
-    chip.innerHTML = `<input type="checkbox" ${c.checked?'checked':''} data-key="${key}">
-      <span class="dot"></span>
-      <span class="code">${c.code}</span>
-      <span class="name">${c.name}</span>`;
+function makeChip(key, c){
+  const chip = document.createElement('label');
+  chip.className = 'chip' + (c.checked ? ' on' : '') + (c.mandatory ? ' locked' : '');
+  chip.style.setProperty('--dot', c.color);
+  chip.innerHTML = `<input type="checkbox" ${c.checked?'checked':''} ${c.mandatory?'disabled':''} data-key="${key}">
+    <span class="dot"></span>
+    <span class="code">${c.code}</span>
+    <span class="name">${c.name}</span>`;
+  if(!c.mandatory){
     chip.querySelector('input').addEventListener('change', e=>{
+      if(e.target.checked && electivesChosen() >= ELECTIVE_COUNT){
+        e.target.checked = false;   // already at 3: block a 4th
+        return;
+      }
       courses[key].checked = e.target.checked;
-      chip.classList.toggle('on', e.target.checked);
+      refreshChips();
       render();
     });
-    row.appendChild(chip);
+  }
+  return chip;
+}
+
+function buildCourseChips(){
+  const mRow = document.getElementById('mandatoryRow');
+  const eRow = document.getElementById('courseRow');
+  mRow.innerHTML = ''; eRow.innerHTML = '';
+  Object.entries(courses).forEach(([key,c])=>{
+    (c.mandatory ? mRow : eRow).appendChild(makeChip(key, c));
   });
+  refreshChips();
+}
+
+function refreshChips(){
+  const n = electivesChosen();
+  const full = n >= ELECTIVE_COUNT;
+  document.querySelectorAll('#courseRow .chip').forEach(chip=>{
+    const input = chip.querySelector('input');
+    const on = courses[input.dataset.key].checked;
+    chip.classList.toggle('on', on);
+    chip.classList.toggle('disabled', full && !on);
+    input.disabled = full && !on;
+  });
+  const counter = document.getElementById('electiveCounter');
+  counter.textContent = `${n} / ${ELECTIVE_COUNT} selected`;
+  counter.className = 'counter ' + (n === ELECTIVE_COUNT ? 'ok' : 'warn');
 }
 
 function buildLegend(){
-    const el = document.getElementById('legend');
-
-    el.innerHTML =
-        '<span class="item"><span class="sw" style="background:var(--break)"></span>Break</span>' +
-
-        Object.values(courses)
-            .filter(c => c.checked && !c.noSlots)
-            .map(c => `
-                <span class="item">
-                    <span class="sw" style="background:${c.color}"></span>
-                    ${c.code}
-                </span>
-            `)
-            .join('') +
-
-        `<span class="item">
-            <span class="sw" style="background:${CT_COLOR}"></span>
-            CT
-        </span>`;
+  const el = document.getElementById('legend');
+  el.innerHTML =
+    Object.values(courses).filter(c => c.checked)
+      .map(c => `<span class="item"><span class="sw" style="background:${c.color}"></span>${c.code}</span>`)
+      .join('') +
+    `<span class="item"><span class="sw" style="background:${CT_COLOR}"></span>CT</span>`;
 }
 
-document.getElementById('groupToggle').addEventListener('click', e=>{
-  const btn = e.target.closest('button'); if(!btn) return;
-  state.group = btn.dataset.g;
-  [...btn.parentElement.children].forEach(b=>b.classList.toggle('active', b===btn));
-  render();
-});
-
 function buildAxis(){
-  const timeline=document.createElement('div');
-  timeline.className='timeline';
-  const labels=[
-    {start:480,end:530,text:'8.00–8.50'},
-    {start:540,end:590,text:'9.00–9.50'},
-    {start:600,end:650,text:'10.00–10.50'},
-    {start:660,end:710,text:'11.00–11.50'},
-    {start:720,end:770,text:'12.00–12.50'},
-    {start:780,end:830,text:'1.00–1.50'},
-    {start:840,end:890,text:'2.00–2.50'},
-    {start:900,end:950,text:'3.00–3.50'},
-    {start:960,end:1010,text:'4.00–4.50'}
-  ];
-  labels.forEach(l=>{
-    const t=document.createElement('div');
-    t.className='tick';
-    t.style.left=pct((l.start+l.end)/2);
-    t.textContent=l.text;
+  const timeline = document.createElement('div');
+  timeline.className = 'timeline';
+  SLOTS.forEach((sl, i)=>{
+    const t = document.createElement('div');
+    t.className = 'tick';
+    t.style.left = ((i + 0.5) / SLOTS.length * 100) + '%';
+    t.textContent = sl.text;
     timeline.appendChild(t);
   });
   return timeline;
 }
 
 function render(){
-    const mergedSchedule = {};
-    
-    Object.entries(schedule).forEach(([day, items])=>{
-        mergedSchedule[day] = [...items];
-    });
-    Object.entries(weeklyCTs).forEach(([day,cts])=>{
-        cts.forEach(ct=>{
-            mergedSchedule[day].push({
-                ...ct,
-                type:'CT'
-            });
-        });
-    });
+  const merged = {};
+  Object.entries(schedule).forEach(([day, items])=>{ merged[day] = [...items]; });
+  Object.entries(weeklyCTs).forEach(([day, cts])=>{
+    if(!merged[day]) merged[day] = [];
+    cts.forEach(ct => merged[day].push({...ct, type:'CT'}));
+  });
+
   buildLegend();
   const grid = document.getElementById('grid');
-    grid.innerHTML = '';
+  grid.innerHTML = '';
 
   const axisRow = document.createElement('div');
   axisRow.className = 'axis';
@@ -530,7 +390,7 @@ function render(){
   axisRow.appendChild(buildAxis());
   grid.appendChild(axisRow);
 
-  Object.entries(mergedSchedule).forEach(([day, items])=>{
+  Object.entries(merged).forEach(([day, items])=>{
     const dayRow = document.createElement('div');
     dayRow.className = 'day-row';
 
@@ -542,11 +402,10 @@ function render(){
     const timeline = document.createElement('div');
     timeline.className = 'timeline';
 
-    // hour gridlines
-    for(let h=8; h<=17; h++){
+    for(let i=0; i<=SLOTS.length; i++){
       const gl = document.createElement('div');
       gl.className = 'gridline';
-      gl.style.left = pct(h*60);
+      gl.style.left = (i / SLOTS.length * 100) + '%';
       timeline.appendChild(gl);
     }
 
@@ -554,79 +413,48 @@ function render(){
     items.sort((a,b)=>a.s-b.s);
 
     items.forEach(item=>{
-      if(item.brk){
-        const b = document.createElement('div');
-        b.className = 'breakbar';
-        b.style.left = pct(item.s);
-        b.style.width = `calc(${pct(item.e)} - ${pct(item.s)})`;
-        b.innerHTML = '<span>break</span>';
-        timeline.appendChild(b);
-        return;
-      }
       const course = courses[item.c];
-      if(!course) return;
-      if(item.group && item.group !== state.group) return;
-      if(!course.checked) return;
+      if(!course || !course.checked) return;
 
       visibleCount++;
       const block = document.createElement('div');
       block.className = 'block';
       block.style.left = pct(item.s);
       block.style.width = `calc(${pct(item.e)} - ${pct(item.s)})`;
-      block.style.background = item.type === 'CT'? CT_COLOR:course.color;
+      block.style.background = item.type === 'CT' ? CT_COLOR : course.color;
       block.style.borderLeftColor = 'rgba(0,0,0,0.25)';
-      timeline.appendChild(block);
 
-      if(item.sub && course.checked){
-        const sub = document.createElement('div');
-        sub.className = 'block sub';
-        sub.style.left = pct(item.sub.s);
-        sub.style.width = `calc(${pct(item.sub.e)} - ${pct(item.sub.s)})`;
-        sub.textContent = item.sub.name;
-        timeline.appendChild(sub);
+      if(item.type === 'CT'){
+        block.classList.add('ct');
+        block.innerHTML = `<span class="code">CT</span><span class="note">${course.code}</span>`;
+      } else {
+        block.innerHTML = `<span class="code">${course.code}</span>` +
+          (item.note ? `<span class="note">${item.note}</span>` : '');
       }
-     if(item.type === 'CT'){
+      timeline.appendChild(block);
+    });
 
-    block.classList.add('ct');
-
-    block.innerHTML = `
-        <span class="code">CT</span>
-        <span class="note">${course.code}</span>
-    `;
-
-} else {
-
-    block.innerHTML = `
-        <span class="code">${course.code}</span>
-        ${item.note? `<span class="note">${item.note}</span>` : ''}
-    `;}
-    }
-     );   // items.forEach ends
-
-    if (visibleCount === 0) {
-        const note = document.createElement('div');
-        note.className = 'empty-note';
-        note.style.left = pct(DAY_START + 10);
-        note.textContent = 'No selected classes';
-        timeline.appendChild(note);
+    if(visibleCount === 0){
+      const note = document.createElement('div');
+      note.className = 'empty-note';
+      note.style.left = '1%';
+      note.textContent = 'No selected classes';
+      timeline.appendChild(note);
     }
 
     dayRow.appendChild(timeline);
     grid.appendChild(dayRow);
-
-  });   // Object.entries(schedule).forEach ends
-
-}       // render() ends
+  });
+}
 
 buildCourseChips();
 render();
+
 document.getElementById('btnPdf').addEventListener('click', ()=> window.print());
-document.getElementById('btnJpg').addEventListener('click', ()=>{
+document.getElementById('btnPng').addEventListener('click', ()=>{
   const target = document.getElementById('board');
   const scroller = target.querySelector('.scroller');
   const grid = document.getElementById('grid');
-
-  // Temporarily let the scroller show its full width instead of clipping it
   const prevOverflow = scroller.style.overflow;
   const prevWidth = scroller.style.width;
   scroller.style.overflow = 'visible';
@@ -641,7 +469,7 @@ document.getElementById('btnJpg').addEventListener('click', ()=>{
     windowHeight: target.scrollHeight
   }).then(canvas=>{
     const link = document.createElement('a');
-    link.download = 'BME_4-1_timetable.png';
+    link.download = 'BME_4-2_timetable.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
   }).finally(()=>{
@@ -649,7 +477,6 @@ document.getElementById('btnJpg').addEventListener('click', ()=>{
     scroller.style.width = prevWidth;
   });
 });
-  
 </script>
 </body>
 </html>
