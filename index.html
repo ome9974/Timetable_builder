@@ -249,9 +249,9 @@ const courses = {
   BME400:{ code:'BME 400', name:'Project / Thesis',             color:'#D4A017', checked:true,  mandatory:true },
 
   BME425:{ code:'BME 425', name:'Drug Delivery',                               color:'#2BB3A3', checked:true  },
-  BME437:{ code:'BME 437', name:'Engineering Optics for Medical Application',  color:'#9B6DDB', checked:true  },
+  BME437:{ code:'BME 437', name:'Engineering Optics for Medical Application',  color:'#9B6DDB', checked:false },
   BME443:{ code:'BME 443', name:'Magnetic Resonance Imaging',                  color:'#F26B4A', checked:true  },
-  BME471:{ code:'BME 471', name:'Pharmaceutical Engineering',                  color:'#F2994A', checked:false }
+  BME471:{ code:'BME 471', name:'Pharmaceutical Engineering',                  color:'#F2994A', checked:true  }
 };
 
 // Times are minutes from midnight: 480=8:00, 540=9:00, 600=10:00, 660=11:00, 720=12:00,
@@ -264,7 +264,7 @@ const weeklyCTs = {
 };
 
 const schedule = {
-  Sat: [ {c:'BME471',s:540,e:590}, {c:'BME437',s:600,e:650}, /{c:'BME443',s:660,e:710}/, {c:'BME405',s:720,e:770} ],
+  Sat: [ {c:'BME471',s:540,e:590}, {c:'BME437',s:600,e:650}, /{c:'BME443',s:660,e:710},/ {c:'BME405',s:720,e:770} ],
   Sun: [ {c:'BME405',s:600,e:650}, {c:'BME425',s:660,e:710}, {c:'BME443',s:720,e:770} ],
   Mon: [ {c:'BME443',s:540,e:590}, {c:'BME405',s:660,e:710}, {c:'BME447',s:720,e:770},
          {c:'BME437',s:870,e:920}, {c:'BME471',s:930,e:980} ],
